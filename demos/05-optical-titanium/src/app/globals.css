@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+:root {
+  /* Optical Titanium & Precision Slate Tokens (WCAG 2.2 AA verified) */
+  --bg: #F3F5F7;
+  --surface: #FFFFFF;
+  --surface-alt: #E7ECF0;
+  --ink: #0F171E;          /* 16.54:1 on --bg, 18.08:1 on --surface */
+  --muted: #485663;        /* 6.89:1 on --bg, 7.54:1 on --surface */
+  --border: #C4CFD8;       /* Structural inside real tables, controls, rail lines */
+  --border-strong: #647687;/* 4.29:1 on --bg, 4.68:1 on --surface (UI >=3:1) */
+
+  /* Restrained Dual Precision Accents (~5% screen budget) */
+  --accent: #0A565C;       /* Optical petrol-teal: 8.40:1 white on accent, 7.69:1 on --bg */
+  --accent-hover: #073F44; /* 11.64:1 white on hover */
+  --accent-soft: #E0EEEE;  /* 7.06:1 --accent on --accent-soft */
+  --signal: #A34800;       /* Calibration amber-copper: 5.51:1 on --bg, 6.03:1 on --surface */
+  --signal-soft: #FFF2E6;  /* 5.48:1 --signal on --signal-soft */
+
+  /* Imaging Chamber Slate (STRICTLY optical Before/After viewer + footer only) */
+  --chamber-bg: #121B22;
+  --chamber-ink: #EEF3F6;   /* 15.58:1 on --chamber-bg */
+  --chamber-muted: #A9BAC7; /* 8.74:1 on --chamber-bg */
+  --chamber-signal: #F4A236;/* 8.35:1 on --chamber-bg */
+
+  /* Semantic Booking & Calendar State Tokens */
+  --avail-bg: #E3F2EC;
+  --avail-ink: #0E5238;     /* 7.96:1 */
+  --active-bg: #E2ECF7;
+  --active-ink: #1E3A5F;    /* 9.63:1 */
+  --booked-bg: #DDE4EA;
+  --booked-ink: #0F171E;    /* 14.08:1 */
+  --pending-bg: #FEF3C7;
+  --pending-ink: #7C3A06;   /* 7.65:1 */
+  --closed-bg: #E5E9ED;
+  --closed-ink: #485663;    /* 6.18:1 */
+  --error-bg: #FEE4E2;
+  --error-ink: #912018;     /* 7.18:1 */
+
+  --hatch: repeating-linear-gradient(
+    -45deg,
+    #E5E9ED,
+    #E5E9ED 5px,
+    #D6DDE4 5px,
+    #D6DDE4 6px
+  );
+
+  --header-h: 64px;
+  --mobile-bar-h: 68px;
+  --radius-media: 2px;
+  --radius-ui: 6px;
+  --shadow-overlay: 0 16px 40px rgba(15, 23, 30, 0.16);
+  --ease-opt: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-signal: var(--signal);
+  --color-chamber: var(--chamber-bg);
+}
+
+/* Cross-Document / App View Transitions (MWG) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 20px);
+  scroll-padding-bottom: calc(var(--mobile-bar-h) + 16px);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ibm-plex-sans), system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Themed Browser Surfaces (Impeccable Craft Floor) */
+::selection {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+input,
+select,
+textarea {
+  caret-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #AEB9C4;
+  border: 2px solid var(--bg);
+  border-radius: 99px;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+/* Closed/Leave Hatch */
+.hatch-closed {
+  background-image: var(--hatch);
+  color: var(--closed-ink);
+}
+
+/* Optical calibration scroll progress bar (MWG scroll-progress-indicator) */
+.scroll-progress-bar {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 45;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes optical-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .scroll-progress-bar {
+      animation: optical-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scroll-progress-bar {
+    display: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Native <dialog> modal scroll containment (MWG dialog guide) */
+@layer base {
+  dialog:modal {
+    overscroll-behavior: contain;
+    border: 0;
+    padding: 0;
+    max-width: min(94vw, 960px);
+    max-height: 92vh;
+    box-shadow: var(--shadow-overlay);
+  }
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 30, 0.72);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native <details> FAQ Accordion animation (MWG accordion guide) */
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item .faq-chevron {
+  transition: transform 200ms var(--ease-opt);
+}
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+.faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.faq-item:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item::details-content {
+    transition: block-size 260ms var(--ease-opt), content-visibility 260ms var(--ease-opt);
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Horizontal scrollbar hiding for date strips */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Single-input OTP spaced digits (MWG sms-otp-form) */
+.otp-single-input {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-align: center;
+  min-height: 52px;
+}
+
+/* Optical Before/After subtle calibration grid overlay (chamber only) */
+.chamber-ticks {
+  background-image: linear-gradient(
+    to right,
+    rgba(238, 243, 246, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 10% 100%;
+}
+
+/* Subtle button & link polish */
+.opt-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 32px);
+}
+
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: var(--radius-ui);
+    background: var(--accent);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.2;
+    transition: background-color 150ms var(--ease-opt);
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+  .btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: var(--radius-ui);
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.2;
+    transition: background-color 150ms var(--ease-opt), border-color 150ms var(--ease-opt);
+    cursor: pointer;
+  }
+  .btn-secondary:hover {
+    background: var(--surface-alt);
+    border-color: var(--ink);
+  }
+
+  .btn-signal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: var(--radius-ui);
+    background: var(--signal-soft);
+    color: var(--signal);
+    border: 1px solid var(--signal);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .btn-signal:hover {
+    background: #FDE7D2;
+  }
+
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: var(--radius-ui);
+    background: var(--error-bg);
+    color: var(--error-ink);
+    border: 1px solid var(--error-ink);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .btn-danger:hover {
+    background: #FBD0CC;
+  }
+}
+
+@layer components {
+  .field-input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: var(--radius-ui);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .field-input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
+    border-color: var(--accent);
+  }
+  .field-input::placeholder {
+    color: #5C6B79;
+  }
+}
+
+/* Realtime simulation subtle highlight */
+@keyframes row-arrive {
+  0% { background-color: var(--accent-soft); }
+  100% { background-color: transparent; }
+}
+.row-new-arrival {
+  animation: row-arrive 2.2s var(--ease-opt) forwards;
+}

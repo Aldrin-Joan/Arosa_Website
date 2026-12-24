@@ -1,0 +1,66 @@
+name: Deploy Partner Demo Preview to GitHub Pages
+
+on:
+  push:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: demos/06-arosa-signature-noir/package-lock.json
+
+      - name: Install dependencies (06-arosa-signature-noir)
+        working-directory: demos/06-arosa-signature-noir
+        run: npm ci --legacy-peer-deps
+
+      - name: Build 06-arosa-signature-noir for GitHub Pages subpath
+        working-directory: demos/06-arosa-signature-noir
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}/noir
+        run: npm run build && node scripts/flatten-rsc.mjs out
+
+      - name: Assemble combined 3-demo preview artifact
+        run: |
+          rm -rf _site
+          mkdir -p _site/porcelain _site/obsidian _site/noir
+          cp demos/preview-hub/index.html _site/index.html
+          cp demos/preview-hub/robots.txt _site/robots.txt
+          touch _site/.nojekyll
+          cp demos/01-architectural-porcelain.html _site/porcelain/index.html
+          cp demos/03-obsidian-limestone.html _site/obsidian/index.html
+          cp -r demos/06-arosa-signature-noir/out/. _site/noir/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

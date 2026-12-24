@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090B'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23DFC184'%3EA%3C/text%3E%3C/svg%3E" />
+  <title>Arosa Dental Clinic — Partner Design Previews</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --ink: #111114;
+      --muted: #524B40;
+      --accent: #785823;
+      --border: #DDD8CE;
+    }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Manrope", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(40px, 7vw, 88px) clamp(20px, 4vw, 40px);
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 32px;
+      margin-bottom: 40px;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 64ch;
+      margin: 0;
+    }
+    .otp-note {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .otp-note strong {
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .band {
+      height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+    }
+    .band-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.05;
+    }
+    .swatches {
+      display: flex;
+      gap: 8px;
+    }
+    .sw {
+      width: 24px;
+      height: 24px;
+      border: 1px solid rgba(128, 128, 128, 0.3);
+    }
+    .body {
+      padding: 24px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    h2 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+    .desc {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .meta {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #ECEAE4;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .meta span {
+      display: block;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      margin-top: 16px;
+      padding: 0 20px;
+      background: var(--ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 160ms ease;
+    }
+    .cta:hover { background: #2D2922; }
+    .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 76ch;
+    }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+      .band { height: 112px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Arosa Dental Clinic</h1>
+      <p class="lead">
+        Three selected website directions prepared for partner review. All three include interactive appointment booking, My Appointments management, and a 4-doctor Staff Portal preview using identical placeholder clinic content.
+      </p>
+      <div class="otp-note">
+        <span>Demo verification code for booking tests:</span>
+        <strong>482910</strong>
+      </div>
+    </header>
+
+    <main class="grid">
+      <article class="card">
+        <div class="band" style="background:#F7F8F6; color:#1B5E52; border-bottom:1px solid #E3E7E2;">
+          <div class="band-title">Porcelain &amp; Spruce</div>
+          <div class="swatches" aria-label="Color palette">
+            <span class="sw" style="background:#F7F8F6;"></span>
+            <span class="sw" style="background:#1B5E52;"></span>
+            <span class="sw" style="background:#18201E;"></span>
+          </div>
+        </div>
+        <div class="body">
+          <h2>Architectural Porcelain &amp; Deep Spruce</h2>
+          <p class="desc">
+            Calm daylight clinical canvas with deep spruce accents, asymmetric editorial split, and quiet specialist hierarchy suited to everyday family visits.
+          </p>
+          <div class="meta">
+            Single-page interactive prototype
+            <span>Newsreader + DM Sans</span>
+          </div>
+          <a class="cta" href="./porcelain/">Open Porcelain &amp; Spruce</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="band" style="background:#171A19; color:#F2F0EB; border-bottom:1px solid #2A2E2C;">
+          <div class="band-title">Obsidian &amp; Limestone</div>
+          <div class="swatches" aria-label="Color palette">
+            <span class="sw" style="background:#171A19;"></span>
+            <span class="sw" style="background:#F2F0EB;"></span>
+            <span class="sw" style="background:#C8A96E;"></span>
+          </div>
+        </div>
+        <div class="body">
+          <h2>Obsidian &amp; Limestone</h2>
+          <p class="desc">
+            Dramatic high-contrast alternating chapters pairing deep charcoal sections with warm limestone bands and muted brass accents.
+          </p>
+          <div class="meta">
+            Single-page interactive prototype
+            <span>Fraunces + Plus Jakarta Sans</span>
+          </div>
+          <a class="cta" href="./obsidian/">Open Obsidian &amp; Limestone</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="band" style="background:#09090B; color:#DFC184; border-bottom:1px solid #262219;">
+          <div class="band-title">Signature Noir</div>
+          <div class="swatches" aria-label="Color palette">
+            <span class="sw" style="background:#09090B;"></span>
+            <span class="sw" style="background:#DFC184;"></span>
+            <span class="sw" style="background:#F4EFE6;"></span>
+          </div>
+        </div>
+        <div class="body">
+          <h2>Arosa Signature Noir</h2>
+          <p class="desc">
+            Full multi-page Next.js site in true obsidian and brushed champagne gold with triptych hero, 8 dedicated treatment guides, gallery lightbox, choreographed motion, and a light-mode staff schedule.
+          </p>
+          <div class="meta">
+            Full multi-page Next.js export (19 routes)
+            <span>Cormorant Garamond + Manrope</span>
+          </div>
+          <a class="cta" href="./noir/">Open Signature Noir</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      Illustrative concept preview for internal partner review: practitioner profiles, photos, reviews, metrics, and before/after comparisons are placeholder demo assets and will be replaced with verified clinic records and written patient consent before public launch.
+    </footer>
+  </div>
+</body>
+</html>
